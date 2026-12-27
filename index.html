@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài giảng: 17 Khác Biệt Trong Tư Duy Của Người Giàu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #141414;
+      --surface: #1d1d1f;
+      --surface-2: #262629;
+      --border: #2e2e32;
+      --text: #f3f4f6;
+      --muted: #a1a1aa;
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.14);
+      --poor: #94a3b8;
+      --poor-soft: rgba(148, 163, 184, 0.14);
+      --accent: #e11d48;
+      --col-text: 700px;
+      --col-media: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Lecture Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(20, 20, 20, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: var(--col-media);
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn:hover {
+      border-color: #52525b;
+      background: var(--surface-2);
+    }
+    .btn.active {
+      background: var(--gold);
+      color: #141414;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+    .progress-bar {
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      transition: width 0.15s ease;
+    }
+
+    /* Editorial Header */
+    .article-header {
+      max-width: var(--col-text);
+      margin: 56px auto 40px;
+      padding: 0 20px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: clamp(28px, 4.4vw, 44px);
+      line-height: 1.25;
+      font-weight: 900;
+      margin: 0 0 18px;
+      color: #ffffff;
+    }
+    .sapo {
+      font-size: 18px;
+      line-height: 1.65;
+      color: #d4d4d8;
+      margin: 0 0 24px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .legend-rich { background: var(--gold-soft); color: var(--gold); }
+    .legend-poor { background: var(--poor-soft); color: var(--poor); }
+
+    /* Quick Index Strip */
+    .quick-nav {
+      max-width: var(--col-media);
+      margin: 0 auto 48px;
+      padding: 0 20px;
+    }
+    .quick-nav-grid {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .q-pill {
+      width: 34px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .q-pill:hover, .q-pill.current {
+      background: var(--gold);
+      color: #141414;
+      border-color: var(--gold);
+    }
+
+    /* Story Items */
+    .story-list {
+      max-width: var(--col-media);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .story-item {
+      margin-bottom: 84px;
+      scroll-margin-top: 76px;
+    }
+    .item-badge-row {
+      max-width: var(--col-text);
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .item-num {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .item-topic {
+      font-size: 16px;
+      font-weight: 600;
+      color: #e4e4e7;
+      letter-spacing: 0.01em;
+    }
+
+    .media-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0d0d0f;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      cursor: zoom-in;
+    }
+    .media-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .media-frame:hover img {
+      transform: scale(1.012);
+    }
+    .side-tag {
+      position: absolute;
+      top: 14px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+    .tag-left {
+      left: 14px;
+      background: rgba(20, 20, 20, 0.72);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+    .tag-right {
+      right: 14px;
+      background: rgba(20, 20, 20, 0.72);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .caption-col {
+      max-width: var(--col-text);
+      margin: 22px auto 0;
+    }
+    .compare-line {
+      margin: 0 0 10px;
+      font-size: 17px;
+      line-height: 1.65;
+      color: #e4e4e7;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface);
+      border-left: 3px solid transparent;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+    .compare-line.rich {
+      border-left-color: var(--gold);
+    }
+    .compare-line.poor {
+      border-left-color: var(--poor);
+      color: #cbd5e1;
+    }
+    .compare-line strong.lbl-rich {
+      color: var(--gold);
+    }
+    .compare-line strong.lbl-poor {
+      color: var(--poor);
+    }
+
+    body.hide-captions .compare-line span.txt {
+      filter: blur(7px);
+      user-select: none;
+    }
+    body.hide-captions .compare-line:hover span.txt {
+      filter: none;
+    }
+
+    .takeaway {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: rgba(251, 191, 36, 0.06);
+      border: 1px dashed rgba(251, 191, 36, 0.28);
+      font-size: 14.5px;
+      color: #d4d4d8;
+    }
+    .takeaway strong {
+      color: var(--gold);
+    }
+
+    /* Slide Mode */
+    body.slide-mode .quick-nav,
+    body.slide-mode .article-header,
+    body.slide-mode .quiz-section,
+    body.slide-mode .article-footer {
+      display: none;
+    }
+    body.slide-mode .story-list {
+      padding-top: 20px;
+    }
+    body.slide-mode .story-item {
+      display: none;
+      margin-bottom: 24px;
+    }
+    body.slide-mode .story-item.active-slide {
+      display: block;
+    }
+    .slide-nav-bar {
+      display: none;
+      max-width: var(--col-media);
+      margin: 0 auto 30px;
+      padding: 0 20px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    body.slide-mode .slide-nav-bar {
+      display: flex;
+    }
+
+    /* Quiz Section */
+    .quiz-section {
+      max-width: var(--col-text);
+      margin: 80px auto 60px;
+      padding: 28px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .quiz-section h2 {
+      font-family: 'Merriweather', Georgia, serif;
+      margin: 0 0 8px;
+      font-size: 24px;
+      color: #fff;
+    }
+    .quiz-sub {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin: 0 0 24px;
+    }
+    .quiz-q {
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .quiz-q:last-of-type { border-bottom: none; }
+    .quiz-q p {
+      margin: 0 0 10px;
+      font-weight: 600;
+      color: #f4f4f5;
+    }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 8px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #d4d4d8;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .quiz-opt:hover { border-color: #52525b; }
+    .quiz-opt.correct {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #10b981;
+      color: #a7f3d0;
+    }
+    .quiz-opt.wrong {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: #ef4444;
+      color: #fecaca;
+    }
+    .quiz-score {
+      margin-top: 14px;
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    /* Footer */
+    .article-footer {
+      max-width: var(--col-text);
+      margin: 0 auto 80px;
+      padding: 24px 20px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.8);
+    }
+
+    @media (max-width: 640px) {
+      .article-header { margin-top: 32px; }
+      .story-item { margin-bottom: 56px; }
+      .compare-line { font-size: 15.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Bài Giảng Trực Quan · 17 Tư Duy Thịnh Vượng</span>
+      </div>
+      <div class="controls">
+        <button class="btn" id="btnToggleBlur" title="Ẩn chữ để học viên tự đoán ý nghĩa từ tranh">Ẩn/Hiện Lời Giải</button>
+        <button class="btn" id="btnSlideMode" title="Chuyển đổi giữa cuộn dài và trình chiếu từng slide">Chế Độ Trình Chiếu</button>
+      </div>
+    </div>
+    <div class="progress-bar" id="progressBar"></div>
+  </header>
+
+  <section class="article-header">
+    <div class="kicker">Kỹ năng sống &amp; Tư duy tài chính · Chuyển thể T. Harv Eker</div>
+    <h1>17 khác biệt trong tư duy của người giàu</h1>
+    <p class="sapo">
+      Tự tạo ra cuộc đời mình, sẵn sàng đón nhận cơ hội, tham gia cuộc chơi tiền bạc để giành chiến thắng… là những góc nhìn hoàn toàn trái ngược với lối mòn phổ biến. Mỗi bức tranh dưới đây đặt hai nhân vật <strong>Người giàu</strong> và <strong>Người nghèo</strong> trong cùng một bối cảnh để người học trực quan hóa sự khác biệt ngay lập tức.
+    </p>
+    <div class="meta-row">
+      <span class="legend-pill legend-rich">Bên trái: Tư duy Thịnh vượng</span>
+      <span class="legend-pill legend-poor">Bên phải: Tư duy Lối mòn</span>
+      <span>Mẹo giảng dạy: Nhấn vào tranh để phóng to, hoặc bật <strong>Ẩn/Hiện Lời Giải</strong> để thảo luận nhóm.</span>
+    </div>
+  </section>
+
+  <nav class="quick-nav" aria-label="Điều hướng nhanh 17 tư duy">
+    <div class="quick-nav-grid" id="quickNav"></div>
+  </nav>
+
+  <div class="slide-nav-bar">
+    <button class="btn" id="btnPrevSlide">← Tư duy trước</button>
+    <span id="slideCounter" style="font-weight:600; color: var(--gold);">1 / 17</span>
+    <button class="btn" id="btnNextSlide">Tư duy tiếp →</button>
+  </div>
+
+  <main class="story-list" id="storyList"></main>
+
+  <section class="quiz-section" id="quizSection">
+    <h2>Kiểm tra nhanh: Bạn đang mang tư duy nào?</h2>
+    <p class="quiz-sub">Chọn phương án phản ánh đúng tư duy thịnh vượng theo 17 nguyên tắc vừa học.</p>
+    <div id="quizContainer"></div>
+    <div class="quiz-score" id="quizScore"></div>
+  </section>
+
+  <footer class="article-footer">
+    <p>
+      <strong>Ghi chú bài giảng:</strong> Nội dung chuyển thể từ tác phẩm <em>"Bí mật tư duy triệu phú" (Secrets of the Millionaire Mind)</em> của tác giả T. Harv Eker, trình bày theo phong cách Dark Editorial Photo-Story đối chiếu trực quan.
+    </p>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="Phóng to minh họa" />
+  </div>
+
+  <script>
+    const LESSONS = [
+      {
+        num: "01",
+        topic: "Chủ động kiến tạo vs. Bị động phó mặc",
+        img: "images/img_01.jpg",
+        rich: "Tôi tạo ra cuộc đời tôi.",
+        poor: "Cuộc sống toàn những việc bất ngờ xảy đến với tôi.",
+        note: "Người có tư duy thịnh vượng cầm lái con thuyền của chính mình; người có tư duy nạn nhân thường đổ lỗi cho hoàn cảnh, thời tiết hay người khác."
+      },
+      {
+        num: "02",
+        topic: "Mục tiêu khi bước vào cuộc chơi tiền bạc",
+        img: "images/img_02.jpg",
+        rich: "Tham gia cuộc chơi tiền bạc để thắng.",
+        poor: "Tham gia cuộc chơi tiền bạc chỉ để không bị thua.",
+        note: "Nếu mục tiêu chỉ là 'đủ sống, an toàn', bạn sẽ dừng lại ngay khi vừa đủ ăn. Muốn tạo ra sự dư dả, cần đặt mục tiêu vươn tới chiến thắng."
+      },
+      {
+        num: "03",
+        topic: "Mức độ cam kết",
+        img: "images/img_03.jpg",
+        rich: "Quyết tâm làm giàu.",
+        poor: "Muốn trở nên giàu có.",
+        note: "'Muốn' chỉ là mơ ước khi rảnh rỗi; 'Quyết tâm' là sẵn sàng dồn toàn bộ thời gian, kỷ luật và nỗ lực để biến mục tiêu thành hiện thực."
+      },
+      {
+        num: "04",
+        topic: "Tầm nhìn và quy mô",
+        img: "images/img_04.jpg",
+        rich: "Suy nghĩ lớn.",
+        poor: "Suy nghĩ nhỏ.",
+        note: "Quy mô thu nhập thường tỉ lệ thuận với giá trị và số lượng người bạn phục vụ. Nghĩ lớn giúp mở rộng giải pháp thay vì co cụm."
+      },
+      {
+        num: "05",
+        topic: "Điểm tập trung trước hoàn cảnh",
+        img: "images/img_05.jpg",
+        rich: "Tập trung vào các cơ hội.",
+        poor: "Tập trung vào những khó khăn.",
+        note: "Bức tường nào cũng có cánh cửa. Người giàu nhìn thấy tiềm năng tăng trưởng; người nghèo chỉ thấy rủi ro và lý do để trì hoãn."
+      },
+      {
+        num: "06",
+        topic: "Thái độ trước thành công của người khác",
+        img: "images/img_06.jpg",
+        rich: "Ngưỡng mộ người thành công và giàu có khác.",
+        poor: "Bực tức với những ai thành công và giàu có.",
+        note: "Bạn không thể trở thành hình mẫu mà chính bạn đang ghét bỏ. Hãy chúc phúc và học hỏi từ những người đã đi trước."
+      },
+      {
+        num: "07",
+        topic: "Môi trường và các mối quan hệ",
+        img: "images/img_07.jpg",
+        rich: "Kết giao với người tích cực và thành công.",
+        poor: "Giao du với người tiêu cực hoặc thất bại.",
+        note: "Năng lượng và chuẩn mực sống có tính lây lan. Ở cạnh những người cầu tiến giúp bạn nâng chuẩn mực hành động của chính mình."
+      },
+      {
+        num: "08",
+        topic: "Quan điểm về bán hàng và quảng bá",
+        img: "images/img_08.jpg",
+        rich: "Sẵn sàng tôn vinh bản thân và giá trị của họ.",
+        poor: "Suy nghĩ tiêu cực về bán hàng, quảng bá.",
+        note: "Nếu bạn có sản phẩm hay năng lực thực sự giúp ích cho xã hội, việc giới thiệu nó là trách nhiệm chứ không phải sự khoe khoang."
+      },
+      {
+        num: "09",
+        topic: "Bản lĩnh trước nghịch cảnh",
+        img: "images/img_09.jpg",
+        rich: "Đứng cao hơn những vấn đề của họ.",
+        poor: "Nhỏ bé hơn những vấn đề của họ.",
+        note: "Bí quyết không phải là tránh né vấn đề, mà là phát triển năng lực bản thân lớn hơn kích thước của mọi thử thách."
+      },
+      {
+        num: "10",
+        topic: "Khả năng đón nhận",
+        img: "images/img_10.jpg",
+        rich: "Rất biết đón nhận.",
+        poor: "Không biết đón nhận.",
+        note: "Nhiều người tự đóng cửa cơ hội chỉ vì mặc cảm không xứng đáng. Biết đón nhận lời khen, cơ hội và thành quả là bước đầu của sự thịnh vượng."
+      },
+      {
+        num: "11",
+        topic: "Hình thức trả công mong muốn",
+        img: "images/img_11.jpg",
+        rich: "Chọn được trả công theo kết quả.",
+        poor: "Chọn được trả công theo thời gian.",
+        note: "Thời gian mỗi ngày chỉ có 24 giờ là giới hạn cứng. Thu nhập theo kết quả và giá trị tạo ra không có trần giới hạn."
+      },
+      {
+        num: "12",
+        topic: "Tư duy lựa chọn",
+        img: "images/img_12.jpg",
+        rich: "Suy nghĩ \"cả hai\".",
+        poor: "Suy nghĩ \"hoặc là / hoặc\".",
+        note: "Thay vì tự ép mình phải chọn giữa 'tiền bạc' hay 'hạnh phúc', hãy đặt câu hỏi: Làm thế nào để tôi đạt được cả hai?"
+      },
+      {
+        num: "13",
+        topic: "Thước đo sự giàu có",
+        img: "images/img_13.svg",
+        rich: "Chú trọng vào tổng tài sản.",
+        poor: "Chú trọng vào thu nhập từ làm việc.",
+        note: "Thu nhập cao nhưng tiêu hết thì vẫn bằng 0. Thước đo thật sự của tự do tài chính là tổng tài sản ròng (tiết kiệm, đầu tư, tài sản sinh lời)."
+      },
+      {
+        num: "14",
+        topic: "Kỹ năng quản lý tài chính",
+        img: "images/img_14.svg",
+        rich: "Quản lý tốt tiền của họ.",
+        poor: "Không biết quản lý tốt tiền của họ.",
+        note: "Thói quen quản lý từng đồng nhỏ quan trọng hơn số tiền đang có. Khi chưa quản lý được số tiền nhỏ, bạn khó giữ được số tiền lớn."
+      },
+      {
+        num: "15",
+        topic: "Ai làm việc cho ai?",
+        img: "images/img_15.jpg",
+        rich: "Bắt tiền của họ làm việc chăm chỉ.",
+        poor: "Làm việc chăm chỉ vì tiền của họ.",
+        note: "Chuyển từ 'dùng sức lao động đổi tiền' sang 'dùng tiền tiết kiệm đầu tư vào tài sản tạo dòng tiền' là bước ngoặt của tự do."
+      },
+      {
+        num: "16",
+        topic: "Hành động trước nỗi sợ",
+        img: "images/img_16.jpg",
+        rich: "Hành động bất chấp sợ hãi.",
+        poor: "Để nỗi sợ hãi ngăn cản họ.",
+        note: "Người thành công không phải không biết sợ—họ vẫn sợ, nhưng họ không để nỗi sợ làm tê liệt bước chân hành động."
+      },
+      {
+        num: "17",
+        topic: "Tinh thần học hỏi trọn đời",
+        img: "images/img_17.jpg",
+        rich: "Luôn học hỏi và phát triển.",
+        poor: "Nghĩ họ đã biết hết.",
+        note: "Thế giới thay đổi mỗi ngày. Ba từ nguy hiểm nhất là 'Tôi biết rồi'—vì nó đóng sập mọi cánh cửa tri thức mới."
+      }
+    ];
+
+    const QUIZ = [
+      {
+        q: "1. Khi gặp một cơ hội mới nhưng kèm rủi ro và nỗi lo lắng, người có tư duy thịnh vượng thường làm gì?",
+        opts: [
+          "Đợi đến khi hết sợ hoàn toàn rồi mới bắt đầu.",
+          "Hành động bất chấp sợ hãi, chuẩn bị phương án và bước tiếp.",
+          "Từ bỏ ngay để giữ an toàn tuyệt đối."
+        ],
+        ans: 1
+      },
+      {
+        q: "2. Thước đo chính xác nhất cho sự giàu có bền vững theo nguyên tắc #13 là gì?",
+        opts: [
+          "Mức lương hàng tháng cao.",
+          "Tổng tài sản ròng (Net Worth) tích lũy và sinh lời.",
+          "Số giờ làm việc chăm chỉ mỗi tuần."
+        ],
+        ans: 1
+      },
+      {
+        q: "3. Khi đứng trước lựa chọn giữa 'Sự nghiệp thành công' và 'Gia đình hạnh phúc', tư duy #12 gợi ý điều gì?",
+        opts: [
+          "Phải hy sinh một trong hai ('hoặc là / hoặc').",
+          "Tư duy 'cả hai': tìm cách sắp xếp và cân bằng để đạt được cả hai.",
+          "Chỉ tập trung tiền bạc trước rồi tính sau."
+        ],
+        ans: 1
+      },
+      {
+        q: "4. Vì sao người giàu ưu tiên được trả công theo kết quả thay vì theo thời gian?",
+        opts: [
+          "Vì thời gian mỗi ngày là hữu hạn, còn giá trị và kết quả tạo ra có thể nhân rộng.",
+          "Vì họ không thích làm việc đúng giờ.",
+          "Vì trả công theo kết quả luôn dễ dàng hơn."
+        ],
+        ans: 0
+      },
+      {
+        q: "5. Nguyên tắc #17 nhắc nhở điều gì về thái độ học tập?",
+        opts: [
+          "Học xong đại học là đủ dùng cả đời.",
+          "Luôn giữ tinh thần khiêm tốn, học hỏi và phát triển không ngừng.",
+          "Chỉ học khi bị ép buộc."
+        ],
+        ans: 1
+      }
+    ];
+
+    const quickNav = document.getElementById('quickNav');
+    const storyList = document.getElementById('storyList');
+
+    LESSONS.forEach((item, idx) => {
+      const pill = document.createElement('a');
+      pill.className = 'q-pill';
+      pill.href = `#mindset-${item.num}`;
+      pill.textContent = item.num;
+      pill.dataset.idx = idx;
+      pill.addEventListener('click', (e) => {
+        if (document.body.classList.contains('slide-mode')) {
+          e.preventDefault();
+          setSlide(idx);
+        }
+      });
+      quickNav.appendChild(pill);
+
+      const art = document.createElement('article');
+      art.className = 'story-item';
+      art.id = `mindset-${item.num}`;
+      art.innerHTML = `
+        <div class="item-badge-row">
+          <span class="item-num">#${item.num}</span>
+          <span class="item-topic">${item.topic}</span>
+        </div>
+        <div class="media-frame" onclick="openLightbox('${item.img}')">
+          <span class="side-tag tag-left">Người giàu</span>
+          <span class="side-tag tag-right">Người nghèo</span>
+          <img src="${item.img}" alt="Minh họa ${item.num}: ${item.topic}" loading="lazy" />
+        </div>
+        <div class="caption-col">
+          <p class="compare-line rich"><strong class="lbl-rich">Người giàu:</strong> <span class="txt">${item.rich}</span></p>
+          <p class="compare-line poor"><strong class="lbl-poor">Người nghèo:</strong> <span class="txt">${item.poor}</span></p>
+          <div class="takeaway"><strong>Điểm cốt lõi bài giảng:</strong> ${item.note}</div>
+        </div>
+      `;
+      storyList.appendChild(art);
+    });
+
+    // Blur Toggle
+    const btnToggleBlur = document.getElementById('btnToggleBlur');
+    btnToggleBlur.addEventListener('click', () => {
+      document.body.classList.toggle('hide-captions');
+      btnToggleBlur.classList.toggle('active');
+    });
+
+    // Slide Mode
+    let currentSlide = 0;
+    const btnSlideMode = document.getElementById('btnSlideMode');
+    const slideCounter = document.getElementById('slideCounter');
+    const items = Array.from(document.querySelectorAll('.story-item'));
+
+    function setSlide(idx) {
+      currentSlide = Math.max(0, Math.min(items.length - 1, idx));
+      items.forEach((el, i) => el.classList.toggle('active-slide', i === currentSlide));
+      slideCounter.textContent = `${currentSlide + 1} / ${items.length}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    btnSlideMode.addEventListener('click', () => {
+      const active = document.body.classList.toggle('slide-mode');
+      btnSlideMode.classList.toggle('active', active);
+      if (active) setSlide(currentSlide);
+    });
+
+    document.getElementById('btnPrevSlide').addEventListener('click', () => setSlide(currentSlide - 1));
+    document.getElementById('btnNextSlide').addEventListener('click', () => setSlide(currentSlide + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.body.classList.contains('slide-mode')) return;
+      if (e.key === 'ArrowRight') setSlide(currentSlide + 1);
+      if (e.key === 'ArrowLeft') setSlide(currentSlide - 1);
+    });
+
+    // Scroll Progress
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightbox.classList.add('open');
+    }
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+
+    // Quiz
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScore = document.getElementById('quizScore');
+    const answered = new Array(QUIZ.length).fill(null);
+
+    QUIZ.forEach((item, qi) => {
+      const box = document.createElement('div');
+      box.className = 'quiz-q';
+      box.innerHTML = `<p>${item.q}</p>`;
+      item.opts.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          if (answered[qi] !== null) return;
+          answered[qi] = oi === item.ans;
+          const siblings = box.querySelectorAll('.quiz-opt');
+          siblings.forEach((b, bi) => {
+            if (bi === item.ans) b.classList.add('correct');
+            else if (bi === oi) b.classList.add('wrong');
+          });
+          const doneCount = answered.filter(v => v !== null).length;
+          const rightCount = answered.filter(v => v === true).length;
+          quizScore.textContent = `Kết quả hiện tại: ${rightCount} / ${doneCount} câu đúng (Tổng ${QUIZ.length} câu)`;
+        });
+        box.appendChild(btn);
+      });
+      quizContainer.appendChild(box);
+    });
+  </script>
+</body>
+</html>
