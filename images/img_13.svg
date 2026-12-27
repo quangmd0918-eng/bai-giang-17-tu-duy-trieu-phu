@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="bg13" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f6c453"/>
+      <stop offset="45%" stop-color="#58b38c"/>
+      <stop offset="65%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="floor13" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="50%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <radialGradient id="glow13" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="1200" height="800" fill="url(#bg13)"/>
+  <rect y="580" width="1200" height="220" fill="url(#floor13)"/>
+  <line x1="0" y1="580" x2="1200" y2="580" stroke="#1a1a1a" stroke-width="5"/>
+
+  <!-- Left: Net Worth Vault & Money Tree -->
+  <circle cx="260" cy="360" r="240" fill="url(#glow13)"/>
+  <!-- Vault -->
+  <rect x="65" y="250" width="220" height="330" rx="18" fill="#cbd5e1" stroke="#1a1a1a" stroke-width="6"/>
+  <rect x="85" y="270" width="180" height="290" rx="10" fill="#0f172a" stroke="#1a1a1a" stroke-width="4"/>
+  <!-- Gold bars & deeds inside vault -->
+  <polygon points="105,530 125,495 175,495 195,530" fill="#fbbf24" stroke="#1a1a1a" stroke-width="4"/>
+  <polygon points="165,530 185,495 235,495 255,530" fill="#f59e0b" stroke="#1a1a1a" stroke-width="4"/>
+  <polygon points="135,495 155,460 205,460 225,495" fill="#fde047" stroke="#1a1a1a" stroke-width="4"/>
+  <!-- Stock chart & property icon inside vault -->
+  <rect x="105" y="300" width="140" height="100" rx="8" fill="#ecfdf5" stroke="#1a1a1a" stroke-width="4"/>
+  <polyline points="120,380 150,355 180,365 225,318" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="225,318 210,320 222,334" fill="#10b981"/>
+  <!-- Vault open door -->
+  <rect x="275" y="265" width="75" height="300" rx="10" fill="#94a3b8" stroke="#1a1a1a" stroke-width="6"/>
+  <circle cx="312" cy="415" r="24" fill="#fbbf24" stroke="#1a1a1a" stroke-width="4"/>
+  <line x1="312" y1="391" x2="312" y2="439" stroke="#1a1a1a" stroke-width="4"/>
+  <line x1="288" y1="415" x2="336" y2="415" stroke="#1a1a1a" stroke-width="4"/>
+
+  <!-- Mr. Rich (Left-Center) -->
+  <!-- Shadow -->
+  <ellipse cx="445" cy="595" rx="85" ry="18" fill="#000" opacity="0.25"/>
+  <!-- Legs -->
+  <rect x="410" y="505" width="26" height="82" rx="8" fill="#4c1d24" stroke="#1a1a1a" stroke-width="5"/>
+  <rect x="454" y="505" width="26" height="82" rx="8" fill="#4c1d24" stroke="#1a1a1a" stroke-width="5"/>
+  <ellipse cx="420" cy="588" rx="22" ry="11" fill="#1a1a1a"/>
+  <ellipse cx="470" cy="588" rx="22" ry="11" fill="#1a1a1a"/>
+  <!-- Body / Suit -->
+  <ellipse cx="445" cy="435" rx="68" ry="84" fill="#7f1d1d" stroke="#1a1a1a" stroke-width="6"/>
+  <!-- Shirt & Tie -->
+  <polygon points="425,365 465,365 445,455" fill="#ffffff" stroke="#1a1a1a" stroke-width="4"/>
+  <polygon points="445,375 436,445 445,465 454,445" fill="#ef4444" stroke="#1a1a1a" stroke-width="3"/>
+  <!-- Arms -->
+  <path d="M 382 400 Q 340 420 355 460" fill="none" stroke="#7f1d1d" stroke-width="26" stroke-linecap="round"/>
+  <path d="M 382 400 Q 340 420 355 460" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="355" cy="462" r="15" fill="#fed7aa" stroke="#1a1a1a" stroke-width="4"/>
+  <path d="M 508 400 Q 545 415 535 375" fill="none" stroke="#7f1d1d" stroke-width="26" stroke-linecap="round"/>
+  <circle cx="535" cy="372" r="15" fill="#fed7aa" stroke="#1a1a1a" stroke-width="4"/>
+  <!-- Head -->
+  <circle cx="445" cy="320" r="46" fill="#fed7aa" stroke="#1a1a1a" stroke-width="5"/>
+  <!-- Rosy cheeks & Mustache & Smile -->
+  <circle cx="422" cy="332" r="8" fill="#fb7185" opacity="0.5"/>
+  <circle cx="468" cy="332" r="8" fill="#fb7185" opacity="0.5"/>
+  <circle cx="430" cy="312" r="4" fill="#1a1a1a"/>
+  <circle cx="460" cy="312" r="4" fill="#1a1a1a"/>
+  <path d="M 426 334 Q 445 322 464 334" fill="none" stroke="#451a03" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 432 342 Q 445 352 458 342" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Top Hat -->
+  <ellipse cx="445" cy="278" rx="52" ry="12" fill="#4c1d24" stroke="#1a1a1a" stroke-width="5"/>
+  <rect x="412" y="218" width="66" height="58" rx="6" fill="#7f1d1d" stroke="#1a1a1a" stroke-width="5"/>
+  <rect x="412" y="258" width="66" height="14" fill="#fbbf24" stroke="#1a1a1a" stroke-width="3"/>
+
+  <!-- Floating $ symbols left -->
+  <text x="530" y="310" font-family="Arial Black, sans-serif" font-size="44" fill="#fef08a" stroke="#1a1a1a" stroke-width="3">$</text>
+  <text x="150" y="215" font-family="Arial Black, sans-serif" font-size="38" fill="#fef08a" stroke="#1a1a1a" stroke-width="3">NET WORTH</text>
+
+  <!-- Right: Mr. Poor staring at single thin paycheck -->
+  <ellipse cx="875" cy="595" rx="75" ry="16" fill="#000" opacity="0.35"/>
+  <!-- Legs with green patch -->
+  <rect x="845" y="505" width="24" height="82" rx="6" fill="#64748b" stroke="#1a1a1a" stroke-width="5"/>
+  <rect x="885" y="505" width="24" height="82" rx="6" fill="#64748b" stroke="#1a1a1a" stroke-width="5"/>
+  <rect x="886" y="532" width="20" height="20" rx="3" fill="#22c55e" stroke="#1a1a1a" stroke-width="3"/>
+  <ellipse cx="855" cy="590" rx="20" ry="9" fill="#d97706" stroke="#1a1a1a" stroke-width="4"/>
+  <ellipse cx="899" cy="590" rx="20" ry="9" fill="#d97706" stroke="#1a1a1a" stroke-width="4"/>
+  <!-- Torso (Blue shirt) -->
+  <rect x="832" y="382" width="88" height="128" rx="26" fill="#2563eb" stroke="#1a1a1a" stroke-width="5"/>
+  <!-- Empty turned-out pockets -->
+  <path d="M 832 480 Q 805 495 815 515 Q 832 510 838 495 Z" fill="#e2e8f0" stroke="#1a1a1a" stroke-width="4"/>
+  <path d="M 920 480 Q 947 495 937 515 Q 920 510 914 495 Z" fill="#e2e8f0" stroke="#1a1a1a" stroke-width="4"/>
+  <!-- Arms holding thin pay envelope -->
+  <path d="M 835 415 Q 790 445 785 410" fill="none" stroke="#2563eb" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="783" cy="408" r="13" fill="#fed7aa" stroke="#1a1a1a" stroke-width="4"/>
+  <!-- Thin pay envelope -->
+  <rect x="705" y="355" width="95" height="62" rx="6" fill="#f8fafc" stroke="#1a1a1a" stroke-width="4" transform="rotate(-12 750 385)"/>
+  <text x="725" y="395" font-family="Arial Black, sans-serif" font-size="20" fill="#ef4444" transform="rotate(-12 750 385)">SALARY</text>
+  <!-- Head (anxious) -->
+  <circle cx="875" cy="332" r="42" fill="#fed7aa" stroke="#1a1a1a" stroke-width="5"/>
+  <circle cx="856" cy="328" r="4" fill="#1a1a1a"/>
+  <circle cx="888" cy="328" r="4" fill="#1a1a1a"/>
+  <path d="M 848 316 L 866 322" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 896 316 L 878 322" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 858 355 Q 875 344 892 355" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Battered Yellow Hat -->
+  <ellipse cx="875" cy="296" rx="48" ry="11" fill="#eab308" stroke="#1a1a1a" stroke-width="5"/>
+  <path d="M 840 294 L 848 256 Q 875 248 902 256 L 910 294 Z" fill="#facc15" stroke="#1a1a1a" stroke-width="5"/>
+  <!-- Sweat drop -->
+  <path d="M 924 312 Q 934 328 924 334 Q 914 328 924 312 Z" fill="#38bdf8" stroke="#1a1a1a" stroke-width="3"/>
+</svg>
